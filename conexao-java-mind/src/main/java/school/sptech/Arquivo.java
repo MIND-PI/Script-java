@@ -58,7 +58,7 @@ public class Arquivo {
 
                             if (clp == null) {
                                 clp = new Clp(id_clp, id_empresa, apelido, id_modelo, mac_adress, nome_modelo);
-                                System.out.printf("\n   Criando novo objeto CLP: id_clp - %d, id_empresa - %d, modelo - %s", id_clp, id_empresa, modelo_clp);
+                                System.out.printf("\n   Criando novo objeto CLP: id_clp - %d, id_empresa - %d, modelo - %s", id_clp, id_empresa, nome_modelo);
                                 Clp.adicionarClpALista(clp);
                                 System.out.println("\n   Adicionando o CLP criado a lista de objetos");
                             }
