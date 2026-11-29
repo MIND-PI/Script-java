@@ -20,6 +20,7 @@ import org.slf4j.LoggerFactory;
 public class Arquivo {
 
     private static final Logger log = LoggerFactory.getLogger(Arquivo.class);
+    private File[] arquivos;
 
     public List<Clp> lerCsvs(String prefixo, LimiteDao limiteDao) {
 
@@ -47,22 +48,20 @@ public class Arquivo {
                     for (CSVRecord registro : parser) {
                         // Inserindo as informações do arquivo em variáveis
                         try {
-
                             Integer id_clp = lerInteger(registro,"id_clp");
                             Integer id_empresa = lerInteger(registro, "id_empresa");
 //                            String apelido = registro.get("apelido");
                             String apelido = limiteDao.buscarLimites(id_clp).getFirst().getApelido();
-                            Integer id_modelo = lerInteger(registro, "id_modelo");
+                            Integer id_modelo = lerInteger(registro, "modelo_clp");
 //                            String mac_adress = registro.get("mac_adress");
                             String mac_adress = limiteDao.buscarMacAdress(id_clp);
-                            String nome_modelo = registro.get("modelo_clp");
-
+                            String nome_modelo = registro.get("nome_modelo_cpl");
                             Clp clp = buscarCpl(clps, id_clp, id_empresa, nome_modelo);
 
                             if (clp == null) {
                                 clp = new Clp(id_clp, id_empresa, apelido, id_modelo, mac_adress, nome_modelo);
                                 System.out.printf("\n   Criando novo objeto CLP: id_clp - %d, id_empresa - %d, modelo - %s", id_clp, id_empresa, nome_modelo);
-                                Clp.adicionarClpALista(clp);
+//                                Clp.adicionarClpALista(clp);
                                 System.out.println("\n   Adicionando o CLP criado a lista de objetos");
                             }
 
