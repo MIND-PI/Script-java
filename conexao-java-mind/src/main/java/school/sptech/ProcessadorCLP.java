@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.core.exception.SdkException;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -89,6 +90,23 @@ public class ProcessadorCLP {
                     // Cria o chamado no Jira
                     if (!violacoes.isEmpty()) {
                         createIssue.criarChamado(clpAtual, violacoes);
+                        GeradorHtml geradorHtml = new GeradorHtml();
+
+                        File pastaRelatorios = new File("relatorios");
+                        if (!pastaRelatorios.exists()) {
+                            pastaRelatorios.mkdirs();
+                        }
+
+                        String empresaNome = limiteDao.buscarNomeEmpresa(clpAtual.getId_empresa());
+                        String html = geradorHtml.gerarHtmlRelatorioAlertas(violacoes, empresaNome);
+
+                        ConversorPdf pdf = new ConversorPdf();
+                        String nomePdf = pastaRelatorios + "/relatorio-alertas-" +empresaNome+ ".pdf";
+                        pdf.converterHtmlParaPdf(pastaRelatorios ,html, nomePdf);
+                        obj.enviarArquivo(
+                                nomeBucket,
+                                "silver/" + nomePdf,
+                                Path.of(nomePdf));
                     }
 
                 } catch (Exception e) {
@@ -111,7 +129,7 @@ public class ProcessadorCLP {
         }
 
         // Garante que não sobrem CSVs antigos na pasta
-        new S3Objects().deleteCsvs(prefixo);
+        new S3Objects().deleteCsvs(nomePasta);
 
         // Envio dos logs ao bucket
         try {
@@ -122,7 +140,7 @@ public class ProcessadorCLP {
 
                 Path arquivo = Path.of(caminho);
 
-                new S3Objects().enviarLog(
+                new S3Objects().enviarArquivo(
                         nomeBucket,
                         "bronze/logs/" + arquivo.getFileName(),
                         arquivo

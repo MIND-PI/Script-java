@@ -14,9 +14,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
@@ -32,7 +29,7 @@ public class S3Objects {
 
 
         List<S3Object> objetos = new ArrayList<>();
-        Instant limiteTempo = Instant.now().minus(15, ChronoUnit.MINUTES);
+        Instant limiteTempo = Instant.now().minus(150, ChronoUnit.MINUTES);
 
         try {
             ListObjectsRequest requisicao = ListObjectsRequest.builder()
@@ -101,7 +98,7 @@ public class S3Objects {
     }
 
     // Envio dos logs
-    public void enviarLog(String nomeBucket, String chave, Path arquivo){
+    public void enviarArquivo(String nomeBucket, String chave, Path arquivo){
         // Busca qual é o bucket
         S3Client s3Client = new S3Provider().getS3Client();
 
