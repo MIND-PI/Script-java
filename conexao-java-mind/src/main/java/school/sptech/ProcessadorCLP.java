@@ -30,19 +30,6 @@ public class ProcessadorCLP {
         String nomePasta = "silver";
 
         try {
-            System.out.println("Buscando e instalando objetos na S3");
-
-            S3Objects obj = new S3Objects();
-            obj.getS3Objects(nomeBucket, prefixo);
-
-            System.out.println("Lendo CSVs");
-
-            List<Clp> clps = new Arquivo().lerCsvs(nomePasta);
-
-            System.out.println("Deletando CSVs");
-
-            obj.deleteCsvs(prefixo);
-
             // Conexão com o banco de dados
 
             ConexaoBd conexao = new ConexaoBd();
@@ -53,6 +40,21 @@ public class ProcessadorCLP {
             LimiteDao limiteDao = new LimiteDao(template);
 
             VerificadorLimites verificador = new VerificadorLimites();
+
+
+            System.out.println("Buscando e instalando objetos na S3");
+
+            S3Objects obj = new S3Objects();
+            obj.getS3Objects(nomeBucket, prefixo);
+
+            System.out.println("Lendo CSVs");
+
+            List<Clp> clps = new Arquivo().lerCsvs(nomePasta, limiteDao);
+
+            System.out.println("Deletando CSVs");
+
+            obj.deleteCsvs(prefixo);
+
 
             // Conexão com o Jira
 
@@ -107,6 +109,8 @@ public class ProcessadorCLP {
                                 nomeBucket,
                                 "silver/" + nomePdf,
                                 Path.of(nomePdf));
+
+//                        pastaRelatorios.delete();
                     }
 
                 } catch (Exception e) {

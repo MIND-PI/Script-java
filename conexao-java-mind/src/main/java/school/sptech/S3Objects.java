@@ -29,7 +29,7 @@ public class S3Objects {
 
 
         List<S3Object> objetos = new ArrayList<>();
-        Instant limiteTempo = Instant.now().minus(150, ChronoUnit.MINUTES);
+        Instant limiteTempo = Instant.now().minus(15, ChronoUnit.MINUTES);
 
         try {
             ListObjectsRequest requisicao = ListObjectsRequest.builder()

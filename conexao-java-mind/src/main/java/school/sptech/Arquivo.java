@@ -21,7 +21,7 @@ public class Arquivo {
 
     private static final Logger log = LoggerFactory.getLogger(Arquivo.class);
 
-    public List<Clp> lerCsvs(String prefixo) {
+    public List<Clp> lerCsvs(String prefixo, LimiteDao limiteDao) {
 
         List<Clp> clps = new ArrayList<>();
 
@@ -47,11 +47,14 @@ public class Arquivo {
                     for (CSVRecord registro : parser) {
                         // Inserindo as informações do arquivo em variáveis
                         try {
+
                             Integer id_clp = lerInteger(registro,"id_clp");
                             Integer id_empresa = lerInteger(registro, "id_empresa");
-                            String apelido = registro.get("apelido");
+//                            String apelido = registro.get("apelido");
+                            String apelido = limiteDao.buscarLimites(id_clp).getFirst().getApelido();
                             Integer id_modelo = lerInteger(registro, "id_modelo");
-                            String mac_adress = registro.get("mac_adress");
+//                            String mac_adress = registro.get("mac_adress");
+                            String mac_adress = limiteDao.buscarMacAdress(id_clp);
                             String nome_modelo = registro.get("modelo_clp");
 
                             Clp clp = buscarCpl(clps, id_clp, id_empresa, nome_modelo);
