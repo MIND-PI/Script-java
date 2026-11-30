@@ -56,13 +56,13 @@ public class Arquivo {
 //                            String mac_adress = registro.get("mac_adress");
                             String mac_adress = limiteDao.buscarMacAdress(id_clp);
                             String nome_modelo = registro.get("nome_modelo_cpl");
-                            Clp clp = buscarCpl(clps, id_clp, id_empresa, nome_modelo);
+                            Clp clp = buscarCpl(clps, id_clp, id_empresa, id_modelo);
 
                             if (clp == null) {
                                 clp = new Clp(id_clp, id_empresa, apelido, id_modelo, mac_adress, nome_modelo);
                                 System.out.printf("\n   Criando novo objeto CLP: id_clp - %d, id_empresa - %d, modelo - %s", id_clp, id_empresa, nome_modelo);
 //                                Clp.adicionarClpALista(clp);
-                                System.out.println("\n   Adicionando o CLP criado a lista de objetos");
+//                                System.out.println("\n   Adicionando o CLP criado a lista de objetos");
                             }
 
                             LocalDateTime timestamp = LocalDateTime.parse(registro.get("timestamp").trim().replace(" ", "T"));
@@ -92,7 +92,7 @@ public class Arquivo {
 
                             // Adicionando a letura a lista
                             clp.getLeituras().add(new Leitura (timestamp, porcentagem_uso_cpu, ram_total_gb, ram_disponivel_gb, ram_usada_gb, porcentagem_uso_ram, porcentagem_uso_swap, uptime_segundos, scan_time_ms, latencia_ms, perda_pacotes, vel_upload, vel_download, top1_processo, top1_cpu, top1_ram, top2_processo, top2_cpu, top2_ram, top3_processo, top3_cpu, top3_ram));
-
+                            clps.add(clp);
                         } catch (NumberFormatException | DateTimeParseException e) {
                             System.out.println("Linha " + registro.getRecordNumber() + " ignorada: " + e.getMessage());
                         } catch (IllegalArgumentException illegalArgumentException) {
@@ -108,7 +108,7 @@ public class Arquivo {
         return clps;
     }
 
-    public Clp buscarCpl(List<Clp> clps, Integer id_clp, Integer id_empresa, String modelo) {
+    public Clp buscarCpl(List<Clp> clps, Integer id_clp, Integer id_empresa, Integer modelo) {
         System.out.printf("\nBuscando CLP id_clp - %d, id_empresa - %d, modelo - %s", id_clp, id_empresa, modelo);
         for (Clp clp : clps) {
             if (clp.getId_empresa().equals(id_empresa) && clp.getId_clp().equals(id_clp) && clp.getId_modelo().equals(modelo)){

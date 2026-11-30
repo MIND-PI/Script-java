@@ -23,8 +23,8 @@ public class ConversorPdf {
             builder.run();
 
             System.out.println("Arquivo gerado com sucesso!");
-        } catch (IOException e) {
-            System.out.println("Erro ao gerar o PDF: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao gerar o PDF: " + e.getMessage(), e);
         }
     }
 }

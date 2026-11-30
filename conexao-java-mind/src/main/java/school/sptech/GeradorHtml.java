@@ -25,7 +25,7 @@ public class GeradorHtml {
     }
 
     public String gerarHtmlRelatorioAlertas(List<Violacao> violacoes, String nomeEmpresa) {
-        double TotalAlestas = 0;
+        Integer TotalAlestas = 0;
         for (Violacao violacao : violacoes) {
             TotalAlestas += violacao.getOcorrencias();
         }

@@ -33,6 +33,14 @@
       margin-bottom: 20px;
     }
 
+    .resumo {
+      border: 1px solid #cccccc;
+      background-color: #f2f2f2;
+      padding: 8px;
+      margin-bottom: 15px;
+      font-size: 12px;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -50,8 +58,14 @@
       padding: 6px;
     }
 
-    tr:nth-child(even) td {
-      background-color: #f2f2f2;
+    tr {
+      page-break-inside: avoid;
+    }
+
+    td.detalhe {
+      font-size: 9px;
+      color: #555555;
+      background-color: #fafafa;
     }
 
     .numero {
@@ -64,11 +78,16 @@
       font-size: 13px;
       margin-top: 10px;
     }
+
+    /* Deve ficar depois das outras regras de td para ter prioridade */
+    tr.critico td {
+      background-color: #fde0e0;
+    }
   </style>
 </head>
 <body>
 
-<h1 th:text="'Relatório de Alertas da empresa: ' + ${nomeEmpresa}">Relatório de Alertas da empresa: </h1>
+<h1 th:text="'Relatório de Alertas - ' + ${nomeEmpresa}">Relatório de Alertas - Empresa</h1>
 <p class="subtitulo"
    th:text="'Gerado em ' + ${#temporals.format(dataGeracao, 'dd/MM/yyyy HH:mm')}">
   Gerado em 01/01/2025 10:00
@@ -78,15 +97,12 @@
   <strong>Resumo:</strong>
   <span th:text="${totalAlertas}">0</span> ocorrências em
   <span th:text="${#lists.size(violacoes)}">0</span> métrica(s) fora do limite.
-  Linhas em vermelho passaram mais de 20% do limite.
 </div>
-
 
 <table>
   <thead>
   <tr>
-    <th>ID</th>
-
+    <th>#</th>
     <th>CLP</th>
     <th>Modelo</th>
     <th>Métrica</th>
@@ -97,45 +113,40 @@
   </tr>
   </thead>
   <tbody>
-    <th:block th:each="v, stat : ${violacoes}">
-      <tr th:classappend="${v.maiorValor > v.parametro} ? 'critico'">
-        <td th:text="${stat.count}">1</td>
-        <td th:text="${v.idClp}">1</td>
-        <td th:text="${v.modelo}">modelo</td>
-        <td th:text="${v.apelido}">metrica</td>
-        <td class="numero" th:text="${v.parametro + ' ' + v.unidadeMedida}">80 %</td>
-        <td class="numero"
-            th:text="${#numbers.formatDecimal(v.maiorValor, 1, 'POINT', 2, 'COMMA') + ' ' + v.unidadeMedida}">
-          92,50 %
-        </td>
-        <td class="numero"
-            th:text="${#numbers.formatDecimal((v.maiorValor - v.parametro) / v.parametro * 100, 1, 'POINT', 1, 'COMMA') + '%'}">
-          15,0%
-        </td>
-        <td class="numero" th:text="${v.ocorrencias}">10</td>
-      </tr>
-      <tr>
-        <td class="detalhe" colspan="8">
-          Primeira ocorrência:
-          <span th:text="${#temporals.format(v.primeiraOcorrencia, 'dd/MM/yyyy HH:mm:ss')}">01/01/2025 10:00:00</span>
-          | Processos no pico:
-          <span th:text="${v.processosNoPico}">processos</span>
-        </td>
-      </tr>
-    </th:block>
-    <tr th:if="${#lists.isEmpty(violacoes)}">
-      <td colspan="8">Nenhum alerta no período.</td>
-    </tr>0
-
-
-    <td class="numero" th:text="${violacoes.ocorrencias}">10</td>
+  <th:block th:each="v, stat : ${violacoes}">
+    <tr th:classappend="${v.maiorValor > v.parametro} ? 'critico'">
+      <td th:text="${stat.count}">1</td>
+      <td th:text="${v.idClp}">1</td>
+      <td th:text="${v.modelo}">modelo</td>
+      <td th:text="${v.apelido}">metrica</td>
+      <td class="numero" th:text="${v.parametro + ' ' + v.unidadeMedida}">80 %</td>
+      <td class="numero"
+          th:text="${#numbers.formatDecimal(v.maiorValor, 1, 'POINT', 2, 'COMMA') + ' ' + v.unidadeMedida}">
+        92,50 %
+      </td>
+      <td class="numero"
+          th:text="${#numbers.formatDecimal((v.maiorValor - v.parametro) / v.parametro * 100, 1, 'POINT', 1, 'COMMA') + '%'}">
+        15,0%
+      </td>
+      <td class="numero" th:text="${v.ocorrencias}">10</td>
+    </tr>
+    <tr>
+      <td class="detalhe" colspan="8">
+        Primeira ocorrência:
+        <span th:text="${#temporals.format(v.primeiraOcorrencia, 'dd/MM/yyyy HH:mm:ss')}">01/01/2025 10:00:00</span>
+        | Processos no pico:
+        <span th:text="${v.processosNoPico}">processos</span>
+      </td>
+    </tr>
+  </th:block>
+  <tr th:if="${#lists.isEmpty(violacoes)}">
+    <td colspan="8">Nenhum alerta no período.</td>
   </tr>
   </tbody>
 </table>
 
-<p class="total"
-   th:text="'Quantidade total de alertas: ' + ${valorTotal}">
-  Quantidade total de alertas: 10
+<p class="total" th:text="'Quantidade total de alertas: ' + ${totalAlertas}">
+  Quantidade total de alertas: 0
 </p>
 
 </body>

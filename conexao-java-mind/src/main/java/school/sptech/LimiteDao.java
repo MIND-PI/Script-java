@@ -81,7 +81,7 @@ public class LimiteDao {
 
 
     public String buscarNomeEmpresa(Integer idEmpresa){
-        String selectNomeEmpresa = "SELECT nome FROM empresa WHERE idEmpresa = ?";
+        String selectNomeEmpresa = "SELECT nome_fantasia FROM empresa WHERE idEmpresa = ?";
         String nomeEmpresa = null;
 
         try{

@@ -9,7 +9,9 @@ import software.amazon.awssdk.core.exception.SdkException;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProcessadorCLP {
 
@@ -60,6 +62,9 @@ public class ProcessadorCLP {
 
             CreateIssue createIssue = new CreateIssue();
 
+            Map<Integer, List<Violacao>> violacoesPorEmpresa = new LinkedHashMap<>();
+
+
             for (Clp clpAtual : clps) {
 
                 try {
@@ -91,28 +96,35 @@ public class ProcessadorCLP {
 
                     // Cria o chamado no Jira
                     if (!violacoes.isEmpty()) {
-                        createIssue.criarChamado(clpAtual, violacoes);
-                        GeradorHtml geradorHtml = new GeradorHtml();
-
-                        File pastaRelatorios = new File("relatorios");
-                        if (!pastaRelatorios.exists()) {
-                            pastaRelatorios.mkdirs();
-                        }
-
-                        String empresaNome = limiteDao.buscarNomeEmpresa(clpAtual.getId_empresa());
-                        String html = geradorHtml.gerarHtmlRelatorioAlertas(violacoes, empresaNome);
-
-                        ConversorPdf pdf = new ConversorPdf();
-                        String nomePdf = pastaRelatorios + "/relatorio-alertas-" +empresaNome+ ".pdf";
-                        pdf.converterHtmlParaPdf(pastaRelatorios ,html, nomePdf);
-                        obj.enviarArquivo(
-                                nomeBucket,
-                                "silver/" + nomePdf,
-                                Path.of(nomePdf));
-
-//                        pastaRelatorios.delete();
+//                        createIssue.criarChamado(clpAtual, violacoes);
                     }
+                    for (Map.Entry<Integer, List<Violacao>> entrada : violacoesPorEmpresa.entrySet()) {
+                        try {
 
+                            File pastaRelatorios = new File("relatorios");
+                            if (!pastaRelatorios.exists()) {
+                                pastaRelatorios.mkdirs();
+                            }
+
+                            GeradorHtml geradorHtml = new GeradorHtml();
+
+                            String empresaNome = limiteDao.buscarNomeEmpresa(clpAtual.getId_empresa());
+                            String html = geradorHtml.gerarHtmlRelatorioAlertas(violacoes, empresaNome);
+
+                            ConversorPdf pdf = new ConversorPdf();
+                            String nomePdf = "relatorio-alertas-" + clpAtual.getId_empresa() + "-" + empresaNome.replace(" ", "-") + ".pdf";
+
+                            pdf.converterHtmlParaPdf(pastaRelatorios, html, nomePdf);
+
+                            new S3Objects().enviarArquivo(
+                                    nomeBucket,
+                                    "silver/relatorios/" + nomePdf,
+                                    Path.of(nomePdf)
+                            );
+                        } catch (Exception e) {
+                            log.error("Falha ao gerar o relatório da empresa {}", entrada.getKey(), e);
+                        }
+                    }
                 } catch (Exception e) {
                     log.error(
                             "Falha ao processar o CLP {}",

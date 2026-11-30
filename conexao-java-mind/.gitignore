@@ -41,3 +41,5 @@ build/
 
 logs/
 silver/
+
+/resources/.env*
