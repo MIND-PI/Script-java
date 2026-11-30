@@ -1,0 +1,16 @@
+2026-11-29T16:12:21.166-03:00  INFO --- [pool-1-thread-1] school.sptech.ProcessadorCLP   : Iniciando processamento dos CLPs
+2026-11-29T16:12:27.638-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:29.565-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:31.440-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:32.615-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:33.675-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:34.750-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:35.833-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:37.007-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:38.851-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:40.836-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:43.015-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:44.195-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:45.266-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:46.334-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:12:47.399-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Relatório CLP</title>
+  <style>
+    body { font-family: Helvetica, Arial, sans-serif; font-size: 11px; }
+    h1 { color: #1f3864; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th { background-color: #1f3864; color: #fff; text-align: left; padding: 6px; }
+    td { border: 1px solid #ccc; padding: 6px; font-size: 10px; }
+    .small { font-size: 9px; color: #555; }
+    .right { text-align: right; }
+  </style>
+</head>
+<body>
+
+<h1 th:text="'Relatório do CLP ' + ${clp.apelido} + ' (ID ' + ${clp.id_clp} + ')'">Relatório do CLP</h1>
+<p class="small" th:text="'Empresa: ' + ${nomeEmpresa}">Empresa</p>
+<p class="small" th:text="'Gerado em: ' + ${#temporals.format(dataGeracao,'dd/MM/yyyy HH:mm')}">Data</p>
+
+<h2>Informações do CLP</h2>
+<table>
+  <tr><th>Campo</th><th>Valor</th></tr>
+  <tr><td>ID CLP</td><td th:text="${clp.id_clp}">1</td></tr>
+  <tr><td>Apelido</td><td th:text="${clp.apelido}">Apelido</td></tr>
+  <tr><td>Modelo</td><td th:text="${clp.nome_modelo}">Modelo</td></tr>
+  <tr><td>MAC</td><td th:text="${clp.mac_adress}">00:00:00</td></tr>
+  <tr><td>Leituras</td><td th:text="${#lists.size(leituras)}">0</td></tr>
+</table>
+
+<h2>Leituras</h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Timestamp</th>
+      <th class="right">CPU %</th>
+      <th class="right">RAM %</th>
+      <th class="right">Uptime (s)</th>
+      <th class="right">Ping (ms)</th>
+      <th class="right">Upload</th>
+      <th class="right">Download</th>
+    </tr>
+  </thead>
+  <tbody>
+    <th:block th:each="l, stat : ${leituras}">
+      <tr>
+        <td th:text="${stat.count}">1</td>
+        <td th:text="${#temporals.format(l.timestamp,'dd/MM/yyyy HH:mm:ss')}">01/01/2025 00:00:00</td>
+        <td class="right" th:text="${l.porcentagem_uso_cpu}">0.0</td>
+        <td class="right" th:text="${l.porcentagem_uso_ram}">0.0</td>
+        <td class="right" th:text="${l.uptime_segundos}">0</td>
+        <td class="right" th:text="${l.latencia_ms}">0.0</td>
+        <td class="right" th:text="${l.vel_upload}">0.0</td>
+        <td class="right" th:text="${l.vel_download}">0.0</td>
+      </tr>
+    </th:block>
+    <tr th:if="${#lists.isEmpty(leituras)}">
+      <td colspan="8">Nenhuma leitura disponível.</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

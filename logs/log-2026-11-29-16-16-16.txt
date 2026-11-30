@@ -1,0 +1,7 @@
+2026-11-29T16:16:16.542-03:00  INFO --- [pool-1-thread-1] school.sptech.ProcessadorCLP   : Iniciando processamento dos CLPs
+2026-11-29T16:16:22.476-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:16:23.606-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:16:24.754-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:16:26.259-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:16:28.745-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco
+2026-11-29T16:16:30.552-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 18: 11 limites encontrados no banco

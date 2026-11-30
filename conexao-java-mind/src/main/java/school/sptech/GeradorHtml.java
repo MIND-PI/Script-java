@@ -39,5 +39,13 @@ public class GeradorHtml {
 
         return templateEngine.process("relatorio-alertas", contexto);
     }
-}
 
+    public String gerarHtmlRelatorioClp(Clp clp, String nomeEmpresa) {
+        Context contexto = new Context();
+        contexto.setVariable("nomeEmpresa", nomeEmpresa);
+        contexto.setVariable("clp", clp);
+        contexto.setVariable("leituras", clp.getLeituras());
+        contexto.setVariable("dataGeracao", LocalDateTime.now());
+        return templateEngine.process("relatorio-clp", contexto);
+    }
+}

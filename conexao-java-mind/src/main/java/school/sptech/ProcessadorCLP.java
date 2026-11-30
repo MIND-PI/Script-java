@@ -62,9 +62,6 @@ public class ProcessadorCLP {
 
             CreateIssue createIssue = new CreateIssue();
 
-            Map<Integer, List<Violacao>> violacoesPorEmpresa = new LinkedHashMap<>();
-
-
             for (Clp clpAtual : clps) {
 
                 try {
@@ -96,34 +93,37 @@ public class ProcessadorCLP {
 
                     // Cria o chamado no Jira
                     if (!violacoes.isEmpty()) {
-//                        createIssue.criarChamado(clpAtual, violacoes);
+                        createIssue.criarChamado(clpAtual, violacoes);
                     }
-                    for (Map.Entry<Integer, List<Violacao>> entrada : violacoesPorEmpresa.entrySet()) {
-                        try {
 
-                            File pastaRelatorios = new File("relatorios");
-                            if (!pastaRelatorios.exists()) {
-                                pastaRelatorios.mkdirs();
-                            }
-
-                            GeradorHtml geradorHtml = new GeradorHtml();
-
-                            String empresaNome = limiteDao.buscarNomeEmpresa(clpAtual.getId_empresa());
-                            String html = geradorHtml.gerarHtmlRelatorioAlertas(violacoes, empresaNome);
-
-                            ConversorPdf pdf = new ConversorPdf();
-                            String nomePdf = "relatorio-alertas-" + clpAtual.getId_empresa() + "-" + empresaNome.replace(" ", "-") + ".pdf";
-
-                            pdf.converterHtmlParaPdf(pastaRelatorios, html, nomePdf);
-
-                            new S3Objects().enviarArquivo(
-                                    nomeBucket,
-                                    "silver/relatorios/" + nomePdf,
-                                    Path.of(nomePdf)
-                            );
-                        } catch (Exception e) {
-                            log.error("Falha ao gerar o relatório da empresa {}", entrada.getKey(), e);
+                    // Gera e envia relatório do CLP (sempre envia, mesmo sem alertas)
+                    try {
+                        System.out.println("=".repeat(100));
+                        File pastaRelatorios = new File("relatorios");
+                        if (!pastaRelatorios.exists()) {
+                            pastaRelatorios.mkdirs();
                         }
+
+                        GeradorHtml geradorHtml = new GeradorHtml();
+
+                        String empresaNome = limiteDao.buscarNomeEmpresa(clpAtual.getId_empresa());
+                        // Usa novo gerador para relatório completo do CLP
+                        String html = geradorHtml.gerarHtmlRelatorioClp(clpAtual, empresaNome);
+                        System.out.println(html);
+                        ConversorPdf pdf = new ConversorPdf();
+                        String nomePdf = "relatorio-clp-" + clpAtual.getId_empresa() + "-" + clpAtual.getId_clp() + "-" + empresaNome.replace(" ", "-") + ".pdf";
+
+                        pdf.converterHtmlParaPdf(pastaRelatorios, html, nomePdf);
+
+                        // Caminho no S3 incluindo id do CLP para evitar sobrescrita entre CLPs da mesma empresa
+                        String s3Key = "gold/id-empresa-" + clpAtual.getId_empresa() + "/id-clp-" + clpAtual.getId_clp() + "/relatorio/ultimo_registro.pdf";
+                        new S3Objects().enviarArquivo(
+                                nomeBucket,
+                                s3Key,
+                                Path.of(pastaRelatorios.getPath(), nomePdf)
+                        );
+                    } catch (Exception e) {
+                        log.error("Falha ao gerar o relatório do CLP {}", clpAtual.getId_clp(), e);
                     }
                 } catch (Exception e) {
                     log.error(
