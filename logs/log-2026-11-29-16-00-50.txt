@@ -1,0 +1,2 @@
+2026-11-29T16:00:50.429-03:00  INFO --- [pool-1-thread-1] school.sptech.ProcessadorCLP   : Iniciando processamento dos CLPs
+2026-11-29T16:00:54.256-03:00  INFO --- [pool-1-thread-1] school.sptech.ProcessadorCLP   : Processamento dos CLPs finalizado

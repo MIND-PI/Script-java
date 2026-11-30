@@ -5,7 +5,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
-import software.amazon.awssdk.services.s3.endpoints.internal.Value;
 
 import java.util.List;
 
@@ -81,4 +80,16 @@ public class LimiteDao {
     }
 
 
+    public String buscarNomeEmpresa(Integer idEmpresa){
+        String selectNomeEmpresa = "SELECT nome_fantasia FROM empresa WHERE idEmpresa = ?";
+        String nomeEmpresa = null;
+
+        try{
+            nomeEmpresa = template.queryForObject(selectNomeEmpresa, String.class, idEmpresa);
+        }
+        catch (EmptyResultDataAccessException e){
+            log.warn("Empresa {} não encontrado na tabela empresa", idEmpresa);
+        }
+        return nomeEmpresa;
+    }
 }

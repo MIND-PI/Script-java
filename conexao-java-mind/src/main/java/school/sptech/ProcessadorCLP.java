@@ -7,8 +7,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.core.exception.SdkException;
 
+import java.io.File;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProcessadorCLP {
 
@@ -29,19 +32,6 @@ public class ProcessadorCLP {
         String nomePasta = "silver";
 
         try {
-            System.out.println("Buscando e instalando objetos na S3");
-
-            S3Objects obj = new S3Objects();
-            obj.getS3Objects(nomeBucket, prefixo);
-
-            System.out.println("Lendo CSVs");
-
-            List<Clp> clps = new Arquivo().lerCsvs(nomePasta);
-
-            System.out.println("Deletando CSVs");
-
-            obj.deleteCsvs(prefixo);
-
             // Conexão com o banco de dados
 
             ConexaoBd conexao = new ConexaoBd();
@@ -52,6 +42,21 @@ public class ProcessadorCLP {
             LimiteDao limiteDao = new LimiteDao(template);
 
             VerificadorLimites verificador = new VerificadorLimites();
+
+
+            System.out.println("Buscando e instalando objetos na S3");
+
+            S3Objects obj = new S3Objects();
+            obj.getS3Objects(nomeBucket, prefixo);
+
+            System.out.println("Lendo CSVs");
+
+            List<Clp> clps = new Arquivo().lerCsvs(nomePasta, limiteDao);
+
+            System.out.println("Deletando CSVs");
+
+            obj.deleteCsvs(prefixo);
+
 
             // Conexão com o Jira
 
@@ -91,6 +96,35 @@ public class ProcessadorCLP {
                         createIssue.criarChamado(clpAtual, violacoes);
                     }
 
+                    // Gera e envia relatório do CLP (sempre envia, mesmo sem alertas)
+                    try {
+                        System.out.println("=".repeat(100));
+                        File pastaRelatorios = new File("relatorios");
+                        if (!pastaRelatorios.exists()) {
+                            pastaRelatorios.mkdirs();
+                        }
+
+                        GeradorHtml geradorHtml = new GeradorHtml();
+
+                        String empresaNome = limiteDao.buscarNomeEmpresa(clpAtual.getId_empresa());
+                        // Usa novo gerador para relatório completo do CLP
+                        String html = geradorHtml.gerarHtmlRelatorioClp(clpAtual, empresaNome);
+                        System.out.println(html);
+                        ConversorPdf pdf = new ConversorPdf();
+                        String nomePdf = "relatorio-clp-" + clpAtual.getId_empresa() + "-" + clpAtual.getId_clp() + "-" + empresaNome.replace(" ", "-") + ".pdf";
+
+                        pdf.converterHtmlParaPdf(pastaRelatorios, html, nomePdf);
+
+                        // Caminho no S3 incluindo id do CLP para evitar sobrescrita entre CLPs da mesma empresa
+                        String s3Key = "gold/id-empresa-" + clpAtual.getId_empresa() + "/id-clp-" + clpAtual.getId_clp() + "/relatorio/ultimo_registro.pdf";
+                        new S3Objects().enviarArquivo(
+                                nomeBucket,
+                                s3Key,
+                                Path.of(pastaRelatorios.getPath(), nomePdf)
+                        );
+                    } catch (Exception e) {
+                        log.error("Falha ao gerar o relatório do CLP {}", clpAtual.getId_clp(), e);
+                    }
                 } catch (Exception e) {
                     log.error(
                             "Falha ao processar o CLP {}",
@@ -111,7 +145,7 @@ public class ProcessadorCLP {
         }
 
         // Garante que não sobrem CSVs antigos na pasta
-        new S3Objects().deleteCsvs(prefixo);
+        new S3Objects().deleteCsvs(nomePasta);
 
         // Envio dos logs ao bucket
         try {
@@ -122,7 +156,7 @@ public class ProcessadorCLP {
 
                 Path arquivo = Path.of(caminho);
 
-                new S3Objects().enviarLog(
+                new S3Objects().enviarArquivo(
                         nomeBucket,
                         "bronze/logs/" + arquivo.getFileName(),
                         arquivo

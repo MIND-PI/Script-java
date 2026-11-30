@@ -11,7 +11,8 @@ target/
 .idea/libraries/
 *.iws
 *.iml
-*.ipr
+*.
+.idea/*
 
 ### Eclipse ###
 .apt_generated
@@ -40,3 +41,5 @@ build/
 
 logs/
 silver/
+
+/resources/.env*

@@ -1,0 +1,70 @@
+2026-11-30T11:21:50.901-03:00  INFO --- [pool-1-thread-1] school.sptech.ProcessadorCLP   : Iniciando processamento dos CLPs
+2026-11-30T11:21:58.677-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:01.640-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:04.245-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:07.782-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:13.538-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:13.539-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : Verificando CLP 1 | 4 leituras | 11 limites
+2026-11-30T11:22:13.540-03:00  WARN --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1 | CPU = 100.5 % acima do limite 80 | 2026-11-29T07:00:00.099145
+2026-11-30T11:22:13.546-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:13.546-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:13.547-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:13.547-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: 1 medidas fora do limite
+2026-11-30T11:22:20.897-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:20.897-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : Verificando CLP 1 | 4 leituras | 11 limites
+2026-11-30T11:22:20.897-03:00  WARN --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1 | CPU = 100.5 % acima do limite 80 | 2026-11-29T07:00:00.099145
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:20.898-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:20.899-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:20.899-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:20.899-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:20.899-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:20.899-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:20.899-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: 1 medidas fora do limite
+2026-11-30T11:22:25.535-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:25.536-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : Verificando CLP 1 | 4 leituras | 11 limites
+2026-11-30T11:22:25.536-03:00  WARN --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1 | CPU = 100.5 % acima do limite 80 | 2026-11-29T07:00:00.099145
+2026-11-30T11:22:25.536-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:25.537-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:25.538-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:25.538-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:25.538-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:25.538-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: 1 medidas fora do limite
+2026-11-30T11:22:30.074-03:00 DEBUG --- [pool-1-thread-1] school.sptech.LimiteDao        : CLP 1: 11 limites encontrados no banco
+2026-11-30T11:22:30.075-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : Verificando CLP 1 | 4 leituras | 11 limites
+2026-11-30T11:22:30.075-03:00  WARN --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1 | CPU = 100.5 % acima do limite 80 | 2026-11-29T07:00:00.099145
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:00:00.099145
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:07:15.352060
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:13:57.149832
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'UPTIME' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:30.075-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'PROCESSOS' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:30.076-03:00 DEBUG --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: sem valor para 'HEALTH' em 2026-11-29T07:20:17.863163
+2026-11-30T11:22:30.076-03:00  INFO --- [pool-1-thread-1] s.sptech.VerificadorLimites    : CLP 1: 1 medidas fora do limite
+2026-11-30T11:22:31.295-03:00  INFO --- [pool-1-thread-1] school.sptech.ProcessadorCLP   : Processamento dos CLPs finalizado
